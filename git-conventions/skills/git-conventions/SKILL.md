@@ -53,4 +53,4 @@ number in the title.
 
 ## Related
 
-- PR body: the `writing-prs` skill.
+- PR body: the `writing-prs` skill. Review comments and replies: the `pr-comments` skill.

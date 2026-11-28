@@ -55,6 +55,16 @@
       "name": "writing-prs",
       "source": "./writing-prs",
       "description": "A length budget for PR descriptions: short Context, short This PR, no diff narration."
+    },
+    {
+      "name": "break-ui",
+      "source": "./break-ui",
+      "description": "Feed a UI worst-case data behind a demo/worst-case toggle and report every break with its fix."
+    },
+    {
+      "name": "pr-comments",
+      "source": "./pr-comments",
+      "description": "An example of a personal PR review-comment voice, plus how to post comments as a pending review."
     }
   ]
 }

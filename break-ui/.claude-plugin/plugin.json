@@ -1,0 +1,8 @@
+{
+  "name": "break-ui",
+  "description": "Feed a UI worst-case data behind a demo/worst-case toggle and report every break with its fix.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ignas Pangonis"
+  }
+}
