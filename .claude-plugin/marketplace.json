@@ -65,6 +65,16 @@
       "name": "pr-comments",
       "source": "./pr-comments",
       "description": "An example of a personal PR review-comment voice, plus how to post comments as a pending review."
+    },
+    {
+      "name": "write-spec",
+      "source": "./write-spec",
+      "description": "Turn a chat and the codebase into a spec for multi-PR work, then stop for review."
+    },
+    {
+      "name": "write-plan",
+      "source": "./write-plan",
+      "description": "Turn an approved spec, or work described in chat, into a plan a fresh session can build."
     }
   ]
 }

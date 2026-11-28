@@ -1,0 +1,8 @@
+{
+  "name": "write-plan",
+  "description": "Turn an approved spec, or work described in chat, into a plan a fresh session can build.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ignas Pangonis"
+  }
+}

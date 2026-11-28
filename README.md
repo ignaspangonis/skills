@@ -28,6 +28,8 @@ Or copy any `<name>/skills/<name>` folder into `~/.agents/skills/` or `~/.claude
 | `git-conventions` | auto | An example, not a standard: my branch prefixes, numbered stacked branches, and PR-title format. Fork it and put in your own rules. |
 | `break-ui` | `/break-ui <component>` or auto | Stress-tests a component with realistic worst-case data (long names, unbreakable emails, counts of 1, empty lists, emoji) behind a Demo / Worst case toggle, then reports each break with its cause and fix. |
 | `pr-comments` | auto | An example, not a standard: my voice for PR review comments and replies (short, first person, bare questions), plus the `gh api` calls that keep them as a pending review. Fork it and put in your own comments. |
+| `write-spec` | `/write-spec [slug]` | Turns the chat and the codebase into a spec for work that spans several PRs: problem, solution, user stories, decisions, test seams and open questions. Stops for your review and approval. |
+| `write-plan` | `/write-plan [slug]` | Turns an approved spec, or work described in chat, into a plan a fresh session can build. For multi-PR work it cuts tracer-bullet slices, groups them into waves you can build in parallel, and tracks them in a STATE.md table. |
 
 ## License
 

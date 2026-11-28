@@ -1,0 +1,8 @@
+{
+  "name": "write-spec",
+  "description": "Turn a chat and the codebase into a spec for multi-PR work, then stop for review.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ignas Pangonis"
+  }
+}
