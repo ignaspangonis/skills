@@ -22,9 +22,9 @@
       "description": "Grill the user relentlessly about a plan, decision, or idea."
     },
     {
-      "name": "until-green",
-      "source": "./until-green",
-      "description": "Own the post-push loop on a PR: watch CI, triage bot comments, fix, repeat until green."
+      "name": "land",
+      "source": "./land",
+      "description": "Own the post-push loop on a PR: gate screenshots and security, keep the stack in sync, watch CI, triage bot comments, fix, repeat until green."
     },
     {
       "name": "tech-writing",
