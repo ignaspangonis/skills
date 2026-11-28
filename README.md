@@ -26,6 +26,8 @@ Or copy any `<name>/skills/<name>` folder into `~/.agents/skills/` or `~/.claude
 | `grill-board` | `/grill-board [board url]` | Moves grilling onto a shared claude.ai decision board. The team answers each round of questions as tickets; the next run folds the decisions in and posts the next round. Needs Claude's Artifact tools. |
 | `listen` | `/listen [show] [focus]` | Reads the current problem or open question aloud in plain words: where we are, the options, a pick, and the exact question. `show` opens a page that plays each part and highlights it, with code, tables, and diagrams. macOS only. |
 | `git-conventions` | auto | An example, not a standard: my branch prefixes, numbered stacked branches, and PR-title format. Fork it and put in your own rules. |
+| `break-ui` | `/break-ui <component>` or auto | Stress-tests a component with realistic worst-case data (long names, unbreakable emails, counts of 1, empty lists, emoji) behind a Demo / Worst case toggle, then reports each break with its cause and fix. |
+| `pr-comments` | auto | An example, not a standard: my voice for PR review comments and replies (short, first person, bare questions), plus the `gh api` calls that keep them as a pending review. Fork it and put in your own comments. |
 
 ## License
 

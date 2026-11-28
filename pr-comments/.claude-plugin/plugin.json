@@ -1,0 +1,8 @@
+{
+  "name": "pr-comments",
+  "description": "An example of a personal PR review-comment voice, plus how to post comments as a pending review.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ignas Pangonis"
+  }
+}
