@@ -62,11 +62,6 @@
       "description": "Feed a UI worst-case data behind a demo/worst-case toggle and report every break with its fix."
     },
     {
-      "name": "pr-comments",
-      "source": "./pr-comments",
-      "description": "An example of a personal PR review-comment voice, plus how to post comments as a pending review."
-    },
-    {
       "name": "write-spec",
       "source": "./write-spec",
       "description": "Turn a chat and the codebase into a spec for multi-PR work, then stop for review."

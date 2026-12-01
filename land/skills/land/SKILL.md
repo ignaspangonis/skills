@@ -63,7 +63,7 @@ Repeat until the exit criteria below hold:
    - Reviews with a body: `gh api --paginate repos/{owner}/{repo}/pulls/<n>/reviews`.
    - Conversation comments: `gh api --paginate repos/{owner}/{repo}/issues/<n>/comments`.
 3. Triage each finding. Bot claims are often right about the location and wrong about the rationale. Verify empirically (read the code, run the test, reproduce) before you touch anything.
-   - **Real** → fix it. Once the fix is pushed, reply `Thanks, <short sha>` and resolve the thread, as the `pr-comments` skill says.
+   - **Real** → fix it. Once the fix is pushed, reply `Thanks, <short sha>` and resolve the thread.
    - **Wrong or out of scope** → do not change code. Draft a short reply saying why, and leave it pending (see **Pending replies**).
 4. Fix every failing blocking check. Failures caused by your own commits are yours.
 5. Commit the fixes as fixups on the same branch, then run Stack Down.
@@ -99,7 +99,7 @@ gh api -X POST repos/<owner>/<repo>/pulls/<n>/reviews --input - <<'JSON'
 JSON
 ```
 
-Confirm the response says `"state": "PENDING"`. Never use `gh pr review`: it submits at once, and a submitted review cannot be made pending again. The `pr-comments` skill covers replies in threads and appending to an existing pending review.
+Confirm the response says `"state": "PENDING"`. Never use `gh pr review`: it submits at once, and a submitted review cannot be made pending again.
 
 ## Boundaries
 
