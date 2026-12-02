@@ -70,6 +70,11 @@
       "name": "write-plan",
       "source": "./write-plan",
       "description": "Turn an approved spec, or work described in chat, into a plan a fresh session can build."
+    },
+    {
+      "name": "code-review-gpt",
+      "source": "./code-review-gpt",
+      "description": "Three-axis code review (Standards, Spec, Design) run on GPT via claudex."
     }
   ]
 }

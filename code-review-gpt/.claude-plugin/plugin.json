@@ -1,0 +1,8 @@
+{
+  "name": "code-review-gpt",
+  "description": "Three-axis code review (Standards, Spec, Design) run on GPT via claudex.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ignas Pangonis"
+  }
+}
