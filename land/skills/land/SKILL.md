@@ -62,9 +62,9 @@ Repeat until the exit criteria below hold:
    - Line comments: `gh api --paginate repos/{owner}/{repo}/pulls/<n>/comments`.
    - Reviews with a body: `gh api --paginate repos/{owner}/{repo}/pulls/<n>/reviews`.
    - Conversation comments: `gh api --paginate repos/{owner}/{repo}/issues/<n>/comments`.
-3. Triage each finding. Bot claims are often right about the location and wrong about the rationale. Verify empirically (read the code, run the test, reproduce) before you touch anything.
-   - **Real** → fix it. Once the fix is pushed, reply `Thanks, <short sha>` and resolve the thread.
-   - **Wrong or out of scope** → do not change code. Draft a short reply saying why, and leave it pending (see **Pending replies**).
+3. Triage findings in one `Agent` with `model: "opus"` per pass, whatever model this session runs on. Send it every new bot finding: do not filter, rank or summarize them. Give it the checkout path, `<n>`, `<base>`, and each comment's full body and file:line as fetched. Prompt: "Bot claims are often right about the location and wrong about the rationale. For each finding, verify it empirically (read the code, run the test, reproduce) before you touch anything. Real: fix it and commit a fixup; do not push. Wrong or out of scope: change no code and draft a one-line reply saying why. Fix only what the finding names. Return per finding: real or dismissed, the fixup SHA or the draft reply, in under 150 words." Then act on its verdicts:
+   - **Real** → once the fix is pushed, reply `Thanks, <short sha>` and resolve the thread.
+   - **Wrong or out of scope** → post its draft reply as pending (see **Pending replies**).
 4. Fix every failing blocking check. Failures caused by your own commits are yours.
 5. Commit the fixes as fixups on the same branch, then run Stack Down.
 6. Validate locally before pushing: the repo's build prep step if it has one, then its type check, the affected tests, and the linter on touched code.
