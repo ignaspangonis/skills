@@ -1,11 +1,10 @@
 ---
 name: land
-description: Own the post-push loop on a PR. Watch CI, triage review-bot comments, fix real issues, repeat until every blocking check is green. No check-ins.
+description: Own the post-push loop on a PR. Watch CI, triage review-bot comments, fix real issues, repeat until every blocking check is green. No check-ins. Use right after opening a PR, or when I ask to land one.
 argument-hint: "[pr-number] (defaults to the PR for the current branch)"
-disable-model-invocation: true
 ---
 
-Take the PR **$ARGUMENTS** (if empty, resolve it from the current branch with `gh pr view --json number`) to a landable state without involving me. Do not end your turn to report "CI is running" or "expect more bot comments". That is the babysitting this skill exists to remove.
+Take the PR **$ARGUMENTS** (if empty, resolve it from the current branch with `gh pr view --json number`) to a landable state without involving me. Do not end your turn to report "CI is running" or "expect more bot comments". That is the babysitting this skill exists to remove. One exception: when the app's Auto-fix is on, end the turn after each push with no report. Its wake-up starts the next pass, so keep following this skill on every wake-up until the exit criteria hold.
 
 Terms used below:
 
