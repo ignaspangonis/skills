@@ -35,7 +35,7 @@ Or copy any `<name>/skills/<name>` folder into `~/.agents/skills/` or `~/.claude
 | Skill | Invoke | What it does |
 |---|---|---|
 | `break-ui` | `/break-ui <component>` or auto | Stress-tests a component with realistic worst-case data (long names, unbreakable emails, counts of 1, empty lists, emoji) behind a Demo / Worst case toggle, then reports each break with its cause and fix. |
-| `code-review-gpt` | `/code-review-gpt [S\|M\|L]` | Reviews a branch on three axes: Standards, Spec and Design. Runs each axis on GPT through `claudex`, checks every finding against the code, and drops the ones that don't hold. Design checks dependencies, module depth, coupling and needless generality. Needs other skills, see [code-review-gpt dependencies](#code-review-gpt-dependencies). |
+| `code-review-gpt` | `/code-review-gpt [S\|M\|L]` | Reviews a branch on three axes: Standards, Spec and Design. Runs each axis on GPT through `claudex`: `gpt-6.3-astra` for hard changes, `gpt-6.2-sol` for simple ones. Checks every finding against the code, and drops the ones that don't hold. Design checks dependencies, module depth, coupling and needless generality. Needs other skills, see [code-review-gpt dependencies](#code-review-gpt-dependencies). |
 | `git-conventions` | auto | An example, not a standard: my branch prefixes, numbered stacked branches, and PR-title format. Fork it and put in your own rules. |
 | `grill-board` | `/grill-board [board url]` | Moves grilling onto a shared claude.ai decision board. The team answers each round of questions as tickets; the next run folds the decisions in and posts the next round. Needs Claude's Artifact tools. |
 | `grilling` | `/grilling` or auto | Interviews you relentlessly about a plan or decision until you reach shared understanding. Asks in rounds: every question it can ask now, each with a recommended answer. |
@@ -57,7 +57,7 @@ Or copy any `<name>/skills/<name>` folder into `~/.agents/skills/` or `~/.claude
 - **`code-review`** at `~/.agents/skills/code-review/SKILL.md`: the base review skill from [mattpocock/skills](https://github.com/mattpocock/skills). `code-review-gpt` stops if its headings change.
 - **`claudex`**: a skill that runs a prompt on GPT through the claudex proxy, with a preflight check and a read-only `claudex -p` form. Without it, say "use sonnet" to run the axes on Sonnet subagents.
 - **`codebase-design`** at `~/.claude/skills/codebase-design/SKILL.md`: the Design axis reads its Glossary, Principles and deletion test. From [mattpocock/skills](https://github.com/mattpocock/skills).
-- **Plans home** (optional): a `Plans home:` line in project memory, with plans at `<plans home>/<slug>/plan.md`. The Spec axis looks there first. Without it, the Spec axis falls back to the base skill's sources or is skipped.
+- **Plans home** (optional): a `Plans home:` line in project memory, with plans at `<plans home>/<slug>-plan.md`, as `write-plan` writes them. The Spec axis looks there first. Without it, the Spec axis falls back to the base skill's sources or is skipped.
 
 ## ship dependencies
 

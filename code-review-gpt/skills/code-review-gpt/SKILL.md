@@ -1,6 +1,6 @@
 ---
 name: code-review-gpt
-description: Three-axis code review (Standards, Spec, Design) run on gpt-5.6-sol via claudex. Use when I ask to review a branch, a PR, or work-in-progress changes.
+description: Three-axis code review (Standards, Spec, Design) run on GPT via claudex: gpt-6.3-astra for difficult changes, gpt-6.2-sol for straightforward ones. Use when I ask to review a branch, a PR, or work-in-progress changes.
 ---
 
 Read `~/.agents/skills/code-review/SKILL.md` and follow it, with the overrides below.
@@ -14,6 +14,19 @@ Before anything else, check that the original still has the headings `### N. Spa
 Skip the original's issue-tracker line: do not run `/setup-matt-pocock-skills`, and skip issue references in commit messages.
 
 The arguments may include a lane, `S`, `M` or `L`. For `S`, run only the Standards axis and report Spec and Design as `skipped`.
+
+## Override: model
+
+Pick one model for all axes before the preflight:
+
+- **`gpt-6.3-astra`** for a difficult change: lane `L`, or, with lane `M` or no lane, a diff that does any of these:
+  - changes state, data flow, caching, concurrency or error handling
+  - adds or changes a public API, a shared lib's interface, or a cross-feature dependency
+  - touches auth, payments or data migrations
+  - spans several features or libs
+- **`gpt-6.2-sol`** for everything else: lane `S`, and simple changes such as copy, styling, config, test-only, or a local fix in one module.
+
+When I name a model, use it. When unsure, pick `gpt-6.3-astra`. Prefix the preflight and every `claudex` call with `CLAUDEX_MODEL=<model>`.
 
 ## Override: Design axis
 
@@ -58,7 +71,7 @@ Checks:
 Look for the spec in this order, before the original's list:
 
 1. A plan path passed as the argument.
-2. `<plans home>/<slug>/plan.md` (the `Plans home:` line in project memory), with `<slug>` taken from the current branch:
+2. `<plans home>/<slug>-plan.md` (the `Plans home:` line in project memory), with `<slug>` taken from the current branch:
    - Strip the `fix/` or `feature/` prefix.
    - Try the result as-is first, so a standalone branch whose name ends in a number still matches.
    - If no file matches, strip a trailing `-<N>` chain suffix and try again (`feature/item-details-svc-2` → `item-details-svc`).
@@ -75,7 +88,7 @@ Find the standards files as the original says, then review against their version
 
 Replaces the "Spawn both sub-agents in parallel" step. Run each axis through the `claudex` skill (read-only form), not the Agent tool.
 
-1. Run the `claudex` preflight. When it fails, stop and show me its message. Run the axes as `general-purpose` Agent calls with `model: "sonnet"` only when I say "use sonnet".
+1. Run the `claudex` preflight for the model picked in "Override: model". When it fails, stop and show me its message. Run the axes as `general-purpose` Agent calls with `model: "sonnet"` only when I say "use sonnet".
 2. Save the diff once: `git diff <fixed-point>...HEAD > <review folder>/review.diff` and note the path.
 3. Build each axis prompt exactly as the original describes (Standards gets the standards files and the full smell baseline; Spec gets the spec). Build the Design prompt as described in "Override: Design axis". Each ends with "Give every finding its `file:line` and quote the line it is about. The diff is at <diff path>."
 4. Send the three read-only `claudex -p` calls in one message, each with `run_in_background: true`.
@@ -96,7 +109,7 @@ Keep the axes separate and count each drop by reason for Coverage. Done when eve
 Start the aggregated report with one line per axis naming the model that actually ran it:
 
 ```
-model: standards=gpt-5.6-sol spec=gpt-5.6-sol design=gpt-5.6-sol
+model: standards=gpt-6.3-astra spec=gpt-6.3-astra design=gpt-6.3-astra
 ```
 
 Use `sonnet` for an axis I told you to run on Sonnet. Use `skipped` for a Spec axis with no spec, and for Spec and Design on an `S` lane. Design still runs when there is no spec. Its assumption check then asks whether the callers need the general case.

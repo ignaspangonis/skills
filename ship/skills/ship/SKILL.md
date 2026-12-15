@@ -14,7 +14,7 @@ One call takes one plan, one slice of an L plan, or one S task from a branch to 
 - **`none`** in the profile means the capability does not apply: skip it, record it as not applicable, and leave it out of every Done-when line.
 - **Checks** means the profile's `check` when it has one, else its `test`, `typecheck` and `lint`.
 - **Detached worktree.** Make it with the profile's `worktree` detached call when it has one, else `git worktree add --detach <path> <ref>`. Then run `setup` in it. Remove it when done.
-- **Subagent.** When you have no Agent tool (you already are a subagent), run steps 7 and 8 inline and keep only the summary they would have returned.
+- **Subagent.** When you cannot start a subagent (you already are one, or the harness has none), run steps 7 and 8 inline and keep only the summary they would have returned.
 
 ## Unattended mode
 
@@ -116,7 +116,7 @@ When the test still passes with the fix reverted, the test is wrong: fix the tes
 
 Prove each behavior a user would see: the plan's acceptance, or the S task, plus the observable-only list from step 5. For each touched app, use its `verify`: the repo's own verification skill or command, else [VERIFY.md](VERIFY.md) for its `kind`. Skip this step when the change has no observable behavior (an internal refactor, a library change with no new API), and say so.
 
-Run it in a subagent, so browser and log output stay out of this session: `Agent` with `model: "sonnet"`. Its prompt names the checkout, the HEAD SHA, `<base-sha>`, the app and its port, the method, the evidence folder, and each behavior with its expected observable. It gives this skill's folder as an absolute path, and says: "Read `VERIFY.md` in that folder and `verify/<kind>.md` next to it, and follow their rules on oracles and base runs. Return under 150 words: passed, failed or unproven for each behavior, with its evidence file, and every console, runtime or log error you saw."
+Run it in a subagent on a cheaper model, so browser and log output stay out of this session (in Claude Code: `Agent` with `model: "sonnet"`). Its prompt names the checkout, the HEAD SHA, `<base-sha>`, the app and its port, the method, the evidence folder, and each behavior with its expected observable. It gives this skill's folder as an absolute path, and says: "Read `VERIFY.md` in that folder and `verify/<kind>.md` next to it, and follow their rules on oracles and base runs. Return under 150 words: passed, failed or unproven for each behavior, with its evidence file, and every console, runtime or log error you saw."
 
 On a failure, fix the code here, then follow the checked-HEAD rule before a new subagent, at most 3 rounds. **Unproven** is a valid result: report it with its reason and never round it up to passed. When most behaviors come back unproven because the repo has no way to drive the app, recommend `pstack:create-verification-skill` in the report.
 
@@ -124,7 +124,7 @@ On a failure, fix the code here, then follow the checked-HEAD rule before a new 
 
 ## 8. Review
 
-Run the review in a subagent: `Agent` with `model: "sonnet"`. Its prompt names the checkout, the branch, `<base-sha>`, the plan path (none for S) and the lane (S for a task, M for an M plan, the slice's Size for a slice), and says: "From <checkout>, run the `code-review-gpt` skill with <plan path> as the argument, `<base-sha>` as the fixed point and lane <lane>. When its claudex preflight fails, stop and return `claudex down: <its message>` as the first line. Edit no code and commit nothing. Return under 200 words: the model line, each kept finding as one line with its axis and `file:line`, and the report path."
+Run the `code-review-gpt` skill in a subagent on a cheaper model, so the review's reads stay out of this session (in Claude Code: `Agent` with `model: "sonnet"`). The subagent only drives the review; `code-review-gpt` runs it on GPT. Its prompt names the checkout, the branch, `<base-sha>`, the plan path (none for S) and the lane (S for a task, M for an M plan, the slice's Size for a slice), and says: "From <checkout>, run the `code-review-gpt` skill with <plan path> as the argument, `<base-sha>` as the fixed point and lane <lane>. When its claudex preflight fails, stop and return `claudex down: <its message>` as the first line. Edit no code and commit nothing. Return under 200 words: the model line, each kept finding as one line with its axis and `file:line`, and the report path."
 
 On `claudex down`: interactive, show the message and ask "Retry", "Use Sonnet" (rerun the subagent with "use sonnet" added) or "Skip review"; unattended, block with that message so the caller can retry later.
 

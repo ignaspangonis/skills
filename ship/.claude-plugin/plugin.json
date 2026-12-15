@@ -1,7 +1,7 @@
 {
   "name": "ship",
   "description": "Build an approved plan or a one-sentence task in any repo: test-first, verified, reviewed, landed.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Ignas Pangonis"
   }
