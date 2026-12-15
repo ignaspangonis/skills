@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="292" viewBox="0 0 980 292" role="img" aria-labelledby="title description">
+  <title id="title">From team decisions to parallel draft PRs</title>
+  <desc id="description">After the team decides in rounds, approve the spec and then the plan. Run /ship once per wave. In this example two slices run in separate sessions and each opens a draft PR.</desc>
+  <style>
+    text { font: 18px Arial, sans-serif; fill: #475569; text-anchor: middle; }
+    .command { font: bold 20px Menlo, Consolas, monospace; fill: #18243a; }
+    .line { stroke: #98a9c2; }
+    .stage { fill: #e9efff; stroke: #345acc; }
+    .wave { fill: #6241bf; stroke: white; }
+    .fork { stroke: #8664cd; }
+    .pr { stroke: #087c67; fill: #e0f6ee; }
+    .slice { font-weight: bold; fill: #087562; }
+    .repeat { fill: #6740bb; font-weight: bold; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #c1ccda; }
+      .command { fill: #f0f4fc; }
+      .line { stroke: #657693; }
+      .stage { fill: #1d3255; stroke: #99bcff; }
+      .wave { fill: #7654d1; }
+      .fork { stroke: #ac90f4; }
+      .pr { fill: #113d36; stroke: #67dfbb; }
+      .slice { fill: #67dfbb; }
+      .repeat { fill: #c2aaff; }
+    }
+  </style>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path class="line" d="M130 126h104m-8-7 8 7-8 7 M314 126h104m-8-7 8 7-8 7 M498 126h104m-8-7 8 7-8 7"/>
+    <path class="fork" d="M680 126h19c44 0 18-64 63-64h13m-8-7 8 7-8 7 M699 126c44 0 18 64 63 64h13m-8-7 8 7-8 7"/>
+    <path class="fork" stroke-dasharray="4 7" d="M927 62h8q22 0 22 22v152q0 22-22 22H856 M927 190h30 M740 258h-76q-20 0-20-20v-9"/>
+    <path class="fork" d="m637 234 7-8 7 8"/>
+    <g class="stage">
+      <circle cx="92" cy="126" r="32" stroke="none"/>
+      <path fill="none" d="M82 112h15q5 0 5 5v8q0 5-5 5h-9l-8 6v-6q-3-1-3-5v-8q0-5 5-5z M107 122q2 1 2 4v7q0 4-4 4v5l-7-5h-6"/>
+      <circle cx="276" cy="126" r="32" stroke="none"/>
+      <path fill="none" d="M265 111h14l9 9v21h-23z M279 111v9h9 M271 127h11m-11 7h8"/>
+      <circle cx="460" cy="126" r="32" stroke="none"/>
+      <path fill="none" d="m445 116 3 3 5-6m-8 14 3 3 5-6m-8 14 3 3 5-6 M460 116h14m-14 11h14m-14 11h9"/>
+    </g>
+    <g class="wave">
+      <circle cx="644" cy="126" r="32" stroke="none"/>
+      <path fill="none" d="M631 126h5c10 0 4-12 15-12h6m-5-5 5 5-5 5 M636 126c10 0 4 12 15 12h6m-5-5 5 5-5 5"/>
+    </g>
+    <g class="pr" id="pull-request">
+      <circle cx="804" cy="62" r="20" stroke="none"/>
+      <path fill="none" stroke-width="2" d="M798 57v10m5-12h4q4 0 4 4v8m-5-15-3 3 3 3"/>
+      <circle cx="798" cy="55" r="2.5" stroke-width="2"/>
+      <circle cx="798" cy="69" r="2.5" stroke-width="2"/>
+      <circle cx="811" cy="69" r="2.5" stroke-width="2"/>
+    </g>
+    <use href="#pull-request" y="128"/>
+  </g>
+  <text class="command" x="92" y="69">/grill-board</text>
+  <text x="92" y="192">Team decides<tspan x="92" dy="23">in rounds</tspan></text>
+  <text class="command" x="276" y="69">/write-spec</text>
+  <text x="276" y="192">Approve goals<tspan x="276" dy="23">and scope</tspan></text>
+  <text class="command" x="460" y="69">/write-plan</text>
+  <text x="460" y="192">Approve slices<tspan x="460" dy="23">and waves</tspan></text>
+  <text class="command" x="644" y="69">/ship &lt;slug&gt;</text>
+  <text x="644" y="192">One session<tspan x="644" dy="23">per slice</tspan></text>
+  <text class="slice" x="873" y="57">Slice 1</text>
+  <text x="873" y="80">Draft PR</text>
+  <text class="slice" x="873" y="185">Slice 2</text>
+  <text x="873" y="208">Draft PR</text>
+  <text class="repeat" x="798" y="264">Next wave</text>
+</svg>
