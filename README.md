@@ -2,6 +2,24 @@
 
 Skills I created and use daily, packaged as a plugin marketplace.
 
+## Workflow for larger tasks
+
+```mermaid
+flowchart LR
+  idea([Idea]) --> gb["/grill-board<br/>team decides in rounds"]
+  gb -->|next round| gb
+  gb -->|all decided| ws["/write-spec<br/>what and why"]
+  ws -->|approve| wp["/write-plan<br/>slices in waves"]
+  wp -->|approve| sh["/ship slug<br/>starts a wave"]
+  sh --> s1["/ship slug 1"]
+  sh --> s2["/ship slug 2"]
+  s1 --> pr["Draft PRs<br/>/land"]
+  s2 --> pr
+  pr -->|wave's PRs open| sh
+```
+
+Each `/ship` slice runs in its own session: test-first, verified, reviewed, then opened as a draft PR. Small work skips straight to `/write-plan` or `/ship "<task>"`.
+
 ## Install
 
 In Claude Code:
