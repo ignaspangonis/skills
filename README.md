@@ -2,7 +2,7 @@
 
 Skills I created and use daily, packaged as a plugin marketplace.
 
-## How I split work across PRs
+## My workflow
 
 ![The team decides in rounds with /grill-board. I approve the spec from /write-spec and the plan from /write-plan. Then /ship starts parallel sessions, one draft PR per slice.](assets/workflow.svg)
 
