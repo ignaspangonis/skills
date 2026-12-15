@@ -24,6 +24,7 @@ Or copy any `<name>/skills/<name>` folder into `~/.agents/skills/` or `~/.claude
 | `land` | `/land [pr]` | Owns the post-push loop on a PR: checks screenshots, runs a security pass once per PR, keeps stacked PRs in sync by merge (squash merges included), watches CI, triages review-bot comments, fixes real issues, repeats until every blocking check is green. Drafts replies but never submits them, never merges. Renamed from `until-green`. |
 | `listen` | `/listen [show] [focus]` | Reads the current problem or open question aloud in plain words: where we are, the options, a pick, and the exact question. `show` opens a page that plays each part and highlights it, with code, tables, and diagrams. macOS only. |
 | `save-tokens` | `/save-tokens` | Runs the session on a small token budget. Delegates legwork to subagents on cheaper models and keeps interfaces between agents small. |
+| `ship` | `/ship <slug> [n]` or `/ship "<task>"` | Takes a plan, one slice of a multi-PR plan, or a one-sentence task from branch to landed change in any repo. Builds a per-repo profile of commands, records a baseline, builds test-first, verifies what a user would see, reviews, then lands it locally, as a draft PR, or into an integration branch. Starts a plan's next wave of slices in parallel sessions. Needs other skills, see [ship dependencies](#ship-dependencies). |
 | `tech-writing` | `/tech-writing` or auto | Writes and edits docs by Google's technical writing rules: says each idea once, cuts empty words, swaps vague terms for concrete ones, keeps commands safe to paste. |
 | `unslop` | `/unslop` or auto | Cuts AI tells from writing: puffery, filler, em dash overuse, chatbot phrases. Then adds voice back. |
 | `wayfind` | `/wayfind` | Turns a foggy idea into a plan. Names the destination, lists the decisions in the way, and resolves them one at a time in a single markdown doc. |
@@ -39,6 +40,19 @@ Or copy any `<name>/skills/<name>` folder into `~/.agents/skills/` or `~/.claude
 - **`claudex`**: a skill that runs a prompt on GPT through the claudex proxy, with a preflight check and a read-only `claudex -p` form. Without it, say "use sonnet" to run the axes on Sonnet subagents.
 - **`codebase-design`** at `~/.claude/skills/codebase-design/SKILL.md`: the Design axis reads its Glossary, Principles and deletion test. From [mattpocock/skills](https://github.com/mattpocock/skills).
 - **Plans home** (optional): a `Plans home:` line in project memory, with plans at `<plans home>/<slug>/plan.md`. The Spec axis looks there first. Without it, the Spec axis falls back to the base skill's sources or is skipped.
+
+## ship dependencies
+
+`ship` calls other skills. Install these first:
+
+- **`write-plan`**: its `FORMAT.md` defines the plans home, plan and STATE that `/ship <slug>` reads. Not needed for `/ship "<task>"`.
+- **`tdd`**: a test-first skill that step 5 follows.
+- **`simplify`**: built into Claude Code; step 5 runs it on the diff.
+- **`code-review-gpt`**: the review step. It needs `claudex`; without it, pick "Use Sonnet" when asked.
+- **`git-conventions`**: names the branch for a one-sentence task.
+- **`writing-prs`**: writes the PR description.
+- **`land`** (optional): the post-push loop, when the profile sets `land-loop: /land`.
+- **`gh`** CLI: PRs, CI and the stacked-PR catch-up on GitHub.
 
 ## License
 

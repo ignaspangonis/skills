@@ -1,6 +1,6 @@
 {
   "name": "ignaspangonis-skills",
-  "description": "Skills for token-frugal sessions, clear writing, PR descriptions, stress-testing plans, and landing PRs.",
+  "description": "Skills for token-frugal sessions, clear writing, PR descriptions, stress-testing plans, building them, and landing PRs.",
   "owner": {
     "name": "Ignas Pangonis",
     "url": "https://github.com/ignaspangonis"
@@ -75,6 +75,11 @@
       "name": "code-review-gpt",
       "source": "./code-review-gpt",
       "description": "Three-axis code review (Standards, Spec, Design) run on GPT via claudex."
+    },
+    {
+      "name": "ship",
+      "source": "./ship",
+      "description": "Build an approved plan or a one-sentence task in any repo: test-first, verified, reviewed, landed."
     }
   ]
 }
