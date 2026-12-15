@@ -2,23 +2,15 @@
 
 Skills I created and use daily, packaged as a plugin marketplace.
 
-## Workflow for larger tasks
+## How I split work across PRs
 
-```mermaid
-flowchart LR
-  idea([Idea]) --> gb["/grill-board<br/>team decides in rounds"]
-  gb -->|next round| gb
-  gb -->|all decided| ws["/write-spec<br/>what and why"]
-  ws -->|approve| wp["/write-plan<br/>slices in waves"]
-  wp -->|approve| sh["/ship slug<br/>starts a wave"]
-  sh --> s1["/ship slug 1"]
-  sh --> s2["/ship slug 2"]
-  s1 --> pr["Draft PRs<br/>/land"]
-  s2 --> pr
-  pr -->|wave's PRs open| sh
-```
+![The team decides in rounds with /grill-board. I approve the spec from /write-spec and the plan from /write-plan. Then /ship starts parallel sessions, one draft PR per slice.](assets/workflow.svg)
 
-Each `/ship` slice runs in its own session: test-first, verified, reviewed, then opened as a draft PR. Small work skips straight to `/write-plan` or `/ship "<task>"`.
+I run `/ship <slug>` once per wave. Each slice gets its own session to write tests, build, verify and review the change, then open a draft PR.
+
+Once those PRs are open and the next slices have their base branches, I can start another wave while [`/land`](land/skills/land/SKILL.md) watches CI and handles review bot comments.
+
+For one PR, I start at `/write-plan`. For a task I can describe in one sentence, I use `/ship "<task>"`.
 
 ## Install
 
