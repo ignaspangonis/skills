@@ -1,376 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{TITLE}}</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A decision board. Each question sits beside a picture of the screen or flow it is about, with options to tick, a recommended answer and a box for notes. Ticks and notes are shared with everyone on the board. A Copy answers button collects every choice as text. Also called a grill board.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-/* One reading column of decision tickets; tabs by status, chips by area. */
-:root {
-  --bg: #f5f6f9;
-  --surface: #ffffff;
-  --sunken: #eef0f5;
-  --ink: #161a22;
-  --muted: #5b6475;
-  --line: #dfe3ea;
-  --accent: #2f56c9;
-  --accent-ink: #ffffff;
-  --high: #c03d2a;
-  --medium: #a8690f;
-  --low: #5b6475;
-  --good: #1f7a4d;
-  --font-ui: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --radius: 10px;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c0e12; --surface: #15181e; --sunken: #1c2028; --ink: #eceef2; --muted: #969dab;
-    --line: #272b35; --accent: #8aa4ff; --accent-ink: #0c0e12; --high: #f07a64; --medium: #e0a54a;
-    --low: #969dab; --good: #5cc58f; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0c0e12; --surface: #15181e; --sunken: #1c2028; --ink: #eceef2; --muted: #969dab;
-  --line: #272b35; --accent: #8aa4ff; --accent-ink: #0c0e12; --high: #f07a64; --medium: #e0a54a;
-  --low: #969dab; --good: #5cc58f; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--ink); font-family: var(--font-ui); font-size: 15px; line-height: 1.55;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 40px 64px;
-}
-.wrap { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
-h1 { font-size: clamp(28px, 5vw, 38px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; font-weight: 700; }
-.lede { color: var(--muted); margin: 6px 0 0; max-width: 65ch; }
-.meta-row { display: flex; flex-wrap: wrap; gap: 8px 16px; color: var(--muted); font-size: 13px; margin-top: 12px; }
-.meta-row code, .mono { font-family: var(--font-mono); font-size: 12.5px; }
-.sync { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; background: var(--sunken); border-radius: var(--radius); padding: 10px 14px; font-size: 13px; color: var(--muted); }
-.sync code { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; overflow-wrap: anywhere; min-width: 0; }
-.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
-.tab { appearance: none; background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; padding: 10px 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; border-bottom: 2px solid transparent; margin-bottom: -1px; white-space: nowrap; }
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
-.count { font-family: var(--font-mono); font-size: 12px; background: var(--sunken); color: var(--muted); border-radius: 6px; padding: 1px 7px; }
-.tab[aria-selected="true"] .count { background: var(--ink); color: var(--bg); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { appearance: none; font: inherit; font-size: 13px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.list { display: flex; flex-direction: column; gap: 16px; }
-.ticket { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px clamp(16px, 4vw, 28px); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-.t-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--muted); }
-.t-head .num { font-family: var(--font-mono); }
-.t-head .area { font-family: var(--font-mono); }
-.t-head .when { margin-left: auto; }
-.prio { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 8px; border: 1px solid currentColor; }
-.prio.high { color: var(--high); } .prio.medium { color: var(--medium); } .prio.low { color: var(--low); }
-.dep { font-size: 12px; color: var(--muted); }
-.ticket h2 { font-size: 18px; line-height: 1.3; margin: 0; font-weight: 600; text-wrap: balance; }
-.md { min-width: 0; overflow-wrap: anywhere; }
-.md p { margin: 0 0 8px; } .md p:last-child { margin-bottom: 0; }
-.md ul { margin: 0 0 8px; padding-left: 20px; } .md li { margin: 2px 0; }
-.md code { font-family: var(--font-mono); font-size: 0.88em; background: var(--sunken); border-radius: 4px; padding: 1px 5px; }
-.md a { color: var(--accent); }
-.options { display: flex; flex-direction: column; gap: 8px; }
-.opt { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); }
-.opt .k { font-family: var(--font-mono); font-size: 13px; color: var(--muted); grid-row: span 2; padding-top: 1px; }
-.opt .l { font-weight: 500; min-width: 0; }
-.opt .d { color: var(--muted); font-size: 14px; min-width: 0; }
-.opt.rec { border-color: var(--accent); }
-.opt.picked { border-color: var(--good); }
-.links { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
-.links a { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink); background: var(--sunken); border-radius: 6px; padding: 4px 10px; text-decoration: none; max-width: 100%; overflow-wrap: anywhere; }
-.links a:hover { color: var(--accent); }
-.box { background: var(--sunken); border-radius: var(--radius); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
-.label { font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-.box.decision { background: color-mix(in srgb, var(--good) 10%, var(--surface)); }
-.box.decision .label { color: var(--good); }
-.box.resolution { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
-.box.resolution .label { color: var(--accent); }
-.by { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-.avatar { width: 20px; height: 20px; border-radius: 50%; flex: none; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.btn { appearance: none; font: inherit; font-size: 14px; font-weight: 500; border-radius: 8px; padding: 7px 14px; cursor: pointer; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
-.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn.ghost { border-color: transparent; background: transparent; color: var(--muted); }
-.btn:disabled { opacity: 0.5; cursor: default; }
-.btn:focus-visible, .chip:focus-visible, .tab:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.thread { display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
-.reply { display: grid; grid-template-columns: 24px 1fr; gap: 2px 10px; }
-.reply .avatar { width: 24px; height: 24px; grid-row: span 2; }
-.reply .who { font-size: 13px; color: var(--muted); }
-.reply .who b { color: var(--ink); font-weight: 600; }
-.reply .md { font-size: 14.5px; }
-.compose { display: flex; flex-direction: column; gap: 8px; }
-textarea { width: 100%; min-height: 64px; resize: vertical; font: inherit; font-size: 14.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-.decide { display: flex; flex-direction: column; gap: 10px; border: 1px dashed var(--line); border-radius: var(--radius); padding: 12px; }
-.decide label.choice { display: flex; gap: 8px; align-items: baseline; font-size: 14.5px; cursor: pointer; }
-.empty { text-align: center; color: var(--muted); padding: 48px 16px; border: 1px dashed var(--line); border-radius: 14px; }
-.notice { font-size: 13px; color: var(--muted); }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: 14px; }
-@media (prefers-reduced-motion: no-preference) { .ticket { transition: border-color .15s; } }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1415);--ink:light-dark(#111a1c,#e8eef0);--muted:light-dark(#55636a,#9aa9ae);--line:light-dark(#dfe6e8,#26302f);--card:light-dark(#f3f7f7,#172022);--acc:#2f7a83;--accInk:light-dark(#1f5f67,#7cc6cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere}
+.band{padding-block:clamp(24px,4vw,40px);padding-inline:max(5vw,16px,(100% - 1100px)/2)}
+header{background:var(--acc);color:#fff}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;font-weight:700;text-wrap:balance}
+header p{max-width:70ch;margin:0}
+#progress{font-weight:600;margin-top:12px}
+main{padding-block:0!important}
+.q{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;padding-block:32px;border-bottom:1px solid var(--line)}
+.q.bare{grid-template-columns:minmax(0,1fr)}
+.shots{display:flex;gap:10px;flex-wrap:wrap;align-content:start}
+figure{margin:0;flex:1 1 140px;max-width:300px}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}
+.zoom img{display:block;width:100%}
+figcaption{font-size:13px;color:var(--muted);margin-top:4px}
+h2{font-size:22px;line-height:1.2;margin:0 0 8px}
+h2 span{color:var(--accInk)}
+.ctx{max-width:70ch;margin:0 0 14px}
+.ctx p{margin:0 0 8px}
+a{color:var(--accInk)}
+fieldset{border:0;padding:0;margin:0 0 10px;display:grid;gap:8px}
+legend{padding:0;margin-bottom:6px;font-size:13px;color:var(--muted)}
+.pics{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.pics .zoom{margin-bottom:8px}
+.opt{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.opt:has(input:checked){border-color:var(--acc);background:var(--card)}
+.opt label{display:flex;gap:10px;align-items:flex-start;min-height:28px;cursor:pointer}
+.opt input{margin:3px 0 0;accent-color:var(--acc);width:18px;height:18px;flex:none}
+.opt small{display:block;font-size:14px;color:var(--muted)}
+.rec{font-size:13px;font-weight:600;color:var(--accInk);margin-left:6px;white-space:nowrap}
+.by{font-size:13px;color:var(--muted);margin:0 0 10px}
+.note{border-left:4px solid var(--line);background:var(--card);border-radius:0 8px 8px 0;padding:6px 12px;margin:0 0 8px;max-width:74ch}
+.note.claude{border-color:var(--acc)}
+.say{display:flex;gap:8px;align-items:flex-start}
+textarea,input[type=text]{flex:1;width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{resize:vertical;field-sizing:content}
+button{font:600 16px Inter,system-ui,sans-serif;color:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--accInk);cursor:pointer}
+.btn.main{background:var(--acc);color:#fff}
+.link{border:0;background:none;padding:0;font-size:13px;color:var(--accInk);text-decoration:underline;cursor:pointer}
+#add{display:grid;gap:10px;padding-block:28px;border-bottom:1px solid var(--line);max-width:74ch}
+#add div{display:flex;gap:10px;flex-wrap:wrap}
+details{padding-block:24px}
+summary{font-weight:600;cursor:pointer}
+.done{margin:14px 0 0;max-width:74ch}
+.done b{display:block}
+#msg{padding-block:48px;margin:0;color:var(--muted)}
+.bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:12px}
+#status{color:var(--muted);font-size:14px}
+#out{flex-basis:100%;min-height:120px}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:94vh}
+dialog img{display:block;max-width:94vw;max-height:94vh;border-radius:14px;background:#fff}
+dialog::backdrop{background:#000b}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:720px){.q{grid-template-columns:minmax(0,1fr);gap:16px}.shots{flex-wrap:nowrap;overflow-x:auto}.shots figure{flex:0 0 min(60%,240px)}.btn{padding:0 14px;font-size:15px}}
 </style>
-
-<div class="wrap">
-  <header>
-    <h1 id="title">Decisions</h1>
-    <p class="lede" id="summary">Everything Claude needs your team to decide before building. Discuss each ticket, then decide.</p>
-    <div class="meta-row" id="metaRow"></div>
-  </header>
-  <div class="sync" id="sync" hidden></div>
-  <nav class="tabs" role="tablist" id="tabs"></nav>
-  <div class="chips" id="chips"></div>
-  <div class="notice" id="notice" hidden></div>
-  <main class="list" id="list">
-    <div class="empty">Loading decisions…</div>
-  </main>
+</head>
+<body>
+<header class="band"><h1 id="title">{{TITLE}}</h1><p id="summary"></p><p id="progress"></p></header>
+<main class="band">
+<p id="msg">Loading questions…</p>
+<div id="qs"></div>
+<form id="add" hidden>
+<input type="text" id="add-title" aria-label="Question" placeholder="What should we decide?">
+<textarea id="add-body" aria-label="Context" placeholder="Context (optional)"></textarea>
+<label><input type="checkbox" id="add-decided"> We already decided this</label>
+<div><button class="btn main">Add</button><button class="btn" type="button" id="add-cancel">Cancel</button></div>
+</form>
+<details id="settled" hidden><summary></summary><div></div></details>
+</main>
+<div class="bar band" id="bar" hidden>
+<button class="btn main" type="button" id="copy">Copy answers</button>
+<button class="btn" type="button" id="recs">Tick all recommended</button>
+<button class="btn" type="button" id="ask">Add a question</button>
+<span id="status" role="status"></span>
+<textarea id="out" readonly hidden aria-label="Answers text"></textarea>
 </div>
-<div class="toast" id="toast" hidden></div>
-
+<dialog id="big" aria-label="Enlarged picture"><img alt=""></dialog>
 <script>
-(() => {
-  const STATUSES = [["open", "Open"], ["answered", "Decided"], ["resolved", "Resolved"]];
-  const PRIO = { high: 0, medium: 1, low: 2 };
-  const ui = { tab: "open", area: "all", drafts: {}, deciding: {}, picks: {}, notes: {}, busy: {} };
-  const data = { meta: null, tickets: [], replies: [], loaded: false, error: null };
-  let db = null, user = null, me = null, canWrite = true, profiles = {};
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inline=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+const paras=s=>String(s??'').trim().split(/\n{2,}/).filter(Boolean).map(p=>`<p>${inline(p).replace(/\n/g,'<br>')}</p>`).join('');
+const put=(el,html)=>{if(el._html!==html){el._html=html;el.innerHTML=html}};
+const say=t=>{$('status').textContent=t};
+const ago=iso=>{const s=(Date.now()-new Date(iso))/1000;return !(s>=0)||s<60?'just now':s<3600?`${s/60|0} min ago`:s<86400?`${s/3600|0} h ago`:new Date(iso).toLocaleDateString()};
+const now=()=>new Date().toISOString();
 
-  try { const t = localStorage.getItem("gb-tab"); if (t) ui.tab = t; } catch (e) {}
+let db=null,me=null,user=null,canWrite=false,meta={},tickets=[],replies=[],loaded=false,names={};
+const sections=new Map();
+const who=id=>id==='claude'?'Claude':id===me?.id?'You':names[id]?.name||'Someone';
+const state=t=>t.status||'open';
+const live=()=>tickets.filter(t=>state(t)!=='resolved').sort((a,b)=>(a.num??1e9)-(b.num??1e9)||String(a.created_at).localeCompare(b.created_at));
+const notesOf=t=>replies.filter(r=>r.ticket===t._id).sort((a,b)=>String(a.at).localeCompare(b.at));
+const optsOf=t=>t.options?.length?[...t.options,{key:'other',label:'Something else, see my note'}]:[];
+const answerOf=t=>t.kind==='decision'?'already decided':(o=>o?(o.key==='other'?o.label:`${o.key}. ${o.label}`):'(no answer)')(optsOf(t).find(o=>o.key===t.decision?.choice));
 
-  const $ = (id) => document.getElementById(id);
-  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pic=(src,alt)=>/^shots\/[\w.-]+$/.test(src||'')?`<button class="zoom" type="button" aria-label="Enlarge: ${esc(alt)}"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy"></button>`:'';
 
-  function inline(s) {
-    return esc(s)
-      .replace(/`([^`]+)`/g, "<code>$1</code>")
-      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  }
-  function md(src) {
-    return String(src ?? "").trim().split(/\n{2,}/).map((block) => {
-      const lines = block.split("\n");
-      if (lines.every((l) => /^\s*[-*] /.test(l))) return "<ul>" + lines.map((l) => "<li>" + inline(l.replace(/^\s*[-*] /, "")) + "</li>").join("") + "</ul>";
-      return "<p>" + lines.map(inline).join("<br>") + "</p>";
-    }).join("");
-  }
-  function ago(iso) {
-    if (!iso) return "";
-    const s = (Date.now() - new Date(iso).getTime()) / 1000;
-    if (!isFinite(s)) return "";
-    if (s < 60) return "just now";
-    if (s < 3600) return Math.floor(s / 60) + "m ago";
-    if (s < 86400) return Math.floor(s / 3600) + "h ago";
-    if (s < 86400 * 30) return Math.floor(s / 86400) + "d ago";
-    return new Date(iso).toLocaleDateString();
-  }
-  function person(id) {
-    if (id === "claude") return { name: "Claude", avatarUrl: "" };
-    const p = profiles[id];
-    return { name: (p && p.name) || (me && id === me.id ? "You" : "Someone"), avatarUrl: p ? p.avatarUrl : "" };
-  }
-  function avatar(id, cls = "avatar") {
-    const p = person(id);
-    return p.avatarUrl ? `<img class="${cls}" src="${esc(p.avatarUrl)}" alt="">` : `<span class="${cls}" style="background:var(--accent)"></span>`;
-  }
-  function toast(msg) {
-    const t = $("toast"); t.textContent = msg; t.hidden = false;
-    clearTimeout(toast.timer); toast.timer = setTimeout(() => (t.hidden = true), 2200);
-  }
+const main=t=>{
+  const id=esc(t._id),off=canWrite?'':' disabled',opts=optsOf(t);
+  const cards=opts.map(o=>`<div class="opt">${pic(o.image,o.label)}<label><input type="radio" name="${id}" id="${id}-${esc(o.key)}" value="${esc(o.key)}"${t.decision?.choice===o.key?' checked':''}${off}><span>${inline(o.label)}${o.key===t.recommend?.choice?'<span class="rec">Recommended</span>':''}${o.detail?`<small>${inline(o.detail)}</small>`:''}</span></label></div>`).join('');
+  const by=t.decision?`<p class="by">${t.kind==='decision'?'Already decided, added':'Ticked'} by ${esc(who(t.decision.by))}, ${ago(t.decision.at)}.${canWrite&&opts.length?` <button class="link" type="button" data-undo="${id}">Undo</button>`:''}</p>`
+    :state(t)==='proposed'?`<p class="by">Suggested by ${esc(who(t.proposed_by))}. Claude adds options at the next sync.</p>`:'';
+  return `<h2><span>${t.num?`Q${esc(t.num)}`:'New'}</span> ${inline(t.title)}</h2>${t.body?`<div class="ctx">${paras(t.body)}</div>`:''}${cards?`<fieldset class="${opts.some(o=>o.image)?'pics':''}"><legend>Pick one</legend>${cards}</fieldset>`:''}${by}`;
+};
 
-  function renderHeader() {
-    const m = data.meta || {};
-    if (m.title) $("title").textContent = m.title;
-    if (m.summary) $("summary").innerHTML = inline(m.summary);
-    const bits = [];
-    if (m.source) bits.push(`<span>Plan <code>${esc(m.source)}</code></span>`);
-    if (m.round) bits.push(`<span>Round ${esc(m.round)}</span>`);
-    if (m.synced_at) bits.push(`<span>Claude synced ${esc(ago(m.synced_at))}</span>`);
-    $("metaRow").innerHTML = bits.join("");
-    const sync = $("sync");
-    if (m.url) {
-      const cmd = `/grill-board ${m.url}`;
-      sync.hidden = false;
-      sync.innerHTML = `<span>When decisions are in, run in Claude Code:</span><code id="cmd">${esc(cmd)}</code><button class="btn ghost" id="copyCmd" type="button">Copy</button>`;
-      $("copyCmd").onclick = () => {
-        navigator.clipboard.writeText(cmd).then(() => toast("Copied"), () => {
-          const r = document.createRange(); r.selectNodeContents($("cmd"));
-          const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast("Selected. Press copy.");
-        });
-      };
-    } else sync.hidden = true;
-  }
+const section=t=>{
+  let s=sections.get(t._id);
+  if(s)return s;
+  s=document.createElement('section');
+  s.className='q';
+  s.innerHTML='<div class="shots"></div><div><div class="main"></div><div class="notes"></div><form class="say"><textarea rows="1" placeholder="Add a note" aria-label="Add a note"></textarea><button class="btn">Post</button></form></div>';
+  const box=s.querySelector('textarea'),form=s.querySelector('form');
+  box.id=`note-${t._id}`;
+  box.value=drafts[box.id]||'';
+  form.onsubmit=e=>{e.preventDefault();const text=box.value.trim();if(!text)return box.focus();
+    save(async()=>{await db.collection('replies').add({ticket:t._id,author:me.id,text,at:now()});box.value='';delete drafts[box.id]},'Note posted.')};
+  sections.set(t._id,s);
+  return s;
+};
 
-  function renderTabs() {
-    const counts = Object.fromEntries(STATUSES.map(([k]) => [k, data.tickets.filter((t) => (t.status || "open") === k).length]));
-    $("tabs").innerHTML = STATUSES.map(([k, label]) =>
-      `<button class="tab" role="tab" type="button" data-tab="${k}" aria-selected="${ui.tab === k}">${label}<span class="count">${counts[k]}</span></button>`).join("");
-    const areas = [...new Set(data.tickets.map((t) => t.area).filter(Boolean))].sort();
-    if (ui.area !== "all" && !areas.includes(ui.area)) ui.area = "all";
-    $("chips").innerHTML = areas.length < 2 ? "" : [["all", "All areas"], ...areas.map((a) => [a, a])].map(([k, l]) =>
-      `<button class="chip" type="button" data-area="${esc(k)}" aria-pressed="${ui.area === k}">${esc(l)}</button>`).join("");
-  }
-
-  function sorted() {
-    const list = data.tickets.filter((t) => (t.status || "open") === ui.tab && (ui.area === "all" || t.area === ui.area));
-    if (ui.tab === "open") return list.sort((a, b) => (PRIO[a.priority] ?? 1) - (PRIO[b.priority] ?? 1) || (a.num || 0) - (b.num || 0));
-    const key = ui.tab === "resolved" ? "resolved_at" : null;
-    return list.sort((a, b) => String((key ? b[key] : b.decision?.at) || "").localeCompare(String((key ? a[key] : a.decision?.at) || "")));
-  }
-
-  function optionLabel(t, key) {
-    const o = (t.options || []).find((o) => o.key === key);
-    return o ? `${o.key}. ${o.label}` : key === "other" ? "Something else" : key;
-  }
-
-  function ticketHtml(t) {
-    const id = t._id, status = t.status || "open";
-    const rec = t.recommend || {};
-    const picked = t.decision && t.decision.choice;
-    const opts = (t.options || []).map((o) =>
-      `<div class="opt${o.key === rec.choice ? " rec" : ""}${status !== "open" && o.key === picked ? " picked" : ""}"><span class="k">${esc(o.key)}</span><span class="l">${inline(o.label)}</span>${o.detail ? `<span class="d">${inline(o.detail)}</span>` : "<span></span>"}</div>`).join("");
-    const links = (t.links || []).filter((l) => /^https?:\/\//.test(l.url || "")).map((l) =>
-      `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label || l.url.replace(/^https?:\/\//, ""))} ↗</a>`).join("");
-    const deps = (t.blocked_by || []).length ? `<span class="dep">follows #${t.blocked_by.map(esc).join(", #")}</span>` : "";
-    const recBox = rec.choice || rec.why ? `<div class="box"><span class="label">Claude recommends</span><div class="md">${rec.choice ? `<strong>${esc(optionLabel(t, rec.choice))}</strong>${rec.why ? " · " : ""}` : ""}${inline(rec.why || "")}</div></div>` : "";
-    const decBox = t.decision ? `<div class="box decision"><span class="label">Decided</span><div class="md"><strong>${esc(optionLabel(t, t.decision.choice))}</strong></div>${t.decision.note ? `<div class="md">${md(t.decision.note)}</div>` : ""}<span class="by">${avatar(t.decision.by)}${esc(person(t.decision.by).name)} · ${esc(ago(t.decision.at))}</span></div>` : "";
-    const resBox = status === "resolved" && t.resolution ? `<div class="box resolution"><span class="label">Folded into the plan</span><div class="md">${md(t.resolution)}</div></div>` : "";
-
-    let actions = "";
-    if (canWrite && status === "open") {
-      if (ui.deciding[id]) {
-        const choices = [...(t.options || []).map((o) => [o.key, `${o.key}. ${o.label}`]), ["other", "Something else"]];
-        actions = `<div class="decide"><span class="label">Your decision</span>${choices.map(([k, l]) =>
-          `<label class="choice"><input type="radio" name="pick-${esc(id)}" id="pick-${esc(id)}-${esc(k)}" value="${esc(k)}" data-pick="${esc(id)}" ${ui.picks[id] === k ? "checked" : ""}> <span>${inline(l)}</span></label>`).join("")}
-          <textarea id="note-${esc(id)}" data-note="${esc(id)}" placeholder="Why? Required for “Something else”.">${esc(ui.notes[id] || "")}</textarea>
-          <div class="actions"><button class="btn primary" type="button" data-act="decide" data-id="${esc(id)}" ${ui.busy[id] ? "disabled" : ""}>Record decision</button><button class="btn ghost" type="button" data-act="cancel" data-id="${esc(id)}">Cancel</button></div></div>`;
-      } else {
-        actions = `<div class="actions">${rec.choice ? `<button class="btn primary" type="button" data-act="accept" data-id="${esc(id)}" ${ui.busy[id] ? "disabled" : ""}>Accept recommendation</button>` : ""}<button class="btn" type="button" data-act="open-decide" data-id="${esc(id)}">Decide differently</button></div>`;
-      }
-    } else if (canWrite && status === "answered") {
-      actions = `<div class="actions"><button class="btn ghost" type="button" data-act="reopen" data-id="${esc(id)}" ${ui.busy[id] ? "disabled" : ""}>Reopen</button></div>`;
-    }
-
-    const replies = data.replies.filter((r) => r.ticket === id).sort((a, b) => String(a.at).localeCompare(String(b.at)));
-    const thread = replies.map((r) =>
-      `<div class="reply">${avatar(r.author)}<span class="who"><b>${esc(person(r.author).name)}</b> · ${esc(ago(r.at))}</span><div class="md">${md(r.text)}</div></div>`).join("");
-    const compose = canWrite && status !== "resolved" ? `<div class="compose"><textarea id="draft-${esc(id)}" data-draft="${esc(id)}" placeholder="Add context, push back, or ask a question">${esc(ui.drafts[id] || "")}</textarea><div class="actions"><button class="btn" type="button" data-act="reply" data-id="${esc(id)}">Comment</button></div></div>` : "";
-
-    return `<article class="ticket" id="t-${esc(id)}">
-      <div class="t-head"><span class="num">#${esc(t.num)}</span>${t.area ? `<span class="area">${esc(t.area)}</span>` : ""}${t.priority ? `<span class="prio ${esc(t.priority)}">${esc(t.priority[0].toUpperCase() + t.priority.slice(1))}</span>` : ""}${deps}<span class="when">${esc(ago(t.created_at))}</span></div>
-      <h2>${inline(t.title)}</h2>
-      ${t.body ? `<div class="md">${md(t.body)}</div>` : ""}
-      ${opts ? `<div class="options">${opts}</div>` : ""}
-      ${links ? `<div class="links">${links}</div>` : ""}
-      ${status === "open" ? recBox : ""}${decBox}${resBox}
-      ${actions}
-      ${thread || compose ? `<div class="thread">${thread}${compose}</div>` : ""}
-    </article>`;
-  }
-
-  async function render() {
-    const ids = [...new Set([...data.replies.map((r) => r.author), ...data.tickets.map((t) => t.decision && t.decision.by)].filter((x) => x && x !== "claude"))];
-    if (user && ids.length) { try { profiles = await user.profiles(ids); } catch (e) {} }
-    const active = document.activeElement, focusId = active && active.id, sel = active && "selectionStart" in active ? [active.selectionStart, active.selectionEnd] : null;
-    renderHeader(); renderTabs();
-    const list = $("list");
-    if (!data.loaded) list.innerHTML = `<div class="empty">${data.error ? esc(data.error) : "Loading decisions…"}</div>`;
-    else {
-      const items = sorted();
-      const emptyMsg = { open: data.tickets.length ? "Nothing waiting on the team. Run the sync command so Claude can post the next round." : "No decisions yet. Claude posts the first round here.", answered: "No decisions waiting for Claude to pick up.", resolved: "Nothing folded into the plan yet." }[ui.tab];
-      list.innerHTML = items.length ? items.map(ticketHtml).join("") : `<div class="empty">${emptyMsg}</div>`;
-    }
-    if (focusId && $(focusId)) { const el = $(focusId); el.focus(); if (sel && el.setSelectionRange) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) {} }
-  }
-
-  function ticketRef(id) { return db.collection("tickets").doc(id); }
-  async function guard(id, fn, ok) {
-    ui.busy[id] = true; render();
-    try { await fn(); if (ok) toast(ok); }
-    catch (e) {
-      if (e && e.code === "invalid_argument") { canWrite = false; toast("You can view this board but not change it."); }
-      else toast("Couldn't save. Try again.");
-    } finally { ui.busy[id] = false; render(); }
-  }
-
-  document.addEventListener("click", (ev) => {
-    const tab = ev.target.closest("[data-tab]");
-    if (tab) { ui.tab = tab.dataset.tab; try { localStorage.setItem("gb-tab", ui.tab); } catch (e) {} render(); return; }
-    const chip = ev.target.closest("[data-area]");
-    if (chip) { ui.area = chip.dataset.area; render(); return; }
-    const b = ev.target.closest("[data-act]");
-    if (!b || !db) return;
-    const id = b.dataset.id, t = data.tickets.find((x) => x._id === id);
-    if (!t) return;
-    const now = new Date().toISOString();
-    switch (b.dataset.act) {
-      case "accept":
-        guard(id, () => ticketRef(id).update({ status: "answered", decision: { choice: t.recommend.choice, note: "", by: me.id, at: now } }), "Decision recorded");
-        break;
-      case "open-decide": ui.deciding[id] = true; render(); break;
-      case "cancel": ui.deciding[id] = false; render(); break;
-      case "decide": {
-        const choice = ui.picks[id], note = (ui.notes[id] || "").trim();
-        if (!choice) { toast("Pick an option first."); return; }
-        if (choice === "other" && !note) { toast("Say what you'd do instead."); $("note-" + id)?.focus(); return; }
-        guard(id, async () => {
-          await ticketRef(id).update({ status: "answered", decision: { choice, note, by: me.id, at: now } });
-          ui.deciding[id] = false; ui.notes[id] = ""; ui.picks[id] = "";
-        }, "Decision recorded");
-        break;
-      }
-      case "reopen":
-        guard(id, () => ticketRef(id).update({ status: "open", decision: null }), "Reopened");
-        break;
-      case "reply": {
-        const text = (ui.drafts[id] || "").trim();
-        if (!text) { $("draft-" + id)?.focus(); return; }
-        guard(id, async () => {
-          await db.collection("replies").add({ ticket: id, author: me.id, text, at: now });
-          ui.drafts[id] = "";
-        }, "Comment posted");
-        break;
-      }
-    }
+const render=async()=>{
+  const ids=[...new Set([...replies.map(r=>r.author),...tickets.flatMap(t=>[t.decision?.by,t.proposed_by])])].filter(x=>x&&x!=='claude'&&!names[x]);
+  if(user&&ids.length)user.profiles(ids).then(p=>{ids.forEach(i=>{names[i]=p[i]||{}});render()});
+  if(meta.title)$('title').textContent=meta.title;
+  put($('summary'),inline(meta.summary));
+  if(!loaded)return;
+  const list=live(),settled=tickets.filter(t=>state(t)==='resolved').sort((a,b)=>(a.num??1e9)-(b.num??1e9));
+  const decided=settled.length+list.filter(t=>t.decision).length;
+  $('progress').textContent=tickets.length?`${decided} of ${tickets.length} decided`:'';
+  $('msg').hidden=list.length>0;
+  $('msg').textContent=tickets.length?'Nothing left to decide in this round.':'No questions yet.';
+  $('bar').hidden=!tickets.length;
+  $('recs').hidden=$('ask').hidden=!canWrite;
+  const focus=document.activeElement?.id;
+  for(const [id,s] of sections)if(!list.some(t=>t._id===id)){s.remove();sections.delete(id)}
+  list.forEach((t,i)=>{
+    const s=section(t),shots=(t.images||[]).map(m=>{const p=pic(m.src,m.caption);return p&&`<figure>${p}<figcaption>${esc(m.caption)}</figcaption></figure>`}).join('');
+    put(s.querySelector('.shots'),shots);
+    s.querySelector('.shots').hidden=!shots;
+    s.classList.toggle('bare',!shots);
+    put(s.querySelector('.main'),main(t));
+    put(s.querySelector('.notes'),notesOf(t).map(r=>`<div class="note${r.author==='claude'?' claude':''}"><b>${esc(who(r.author))}.</b> ${inline(r.text).replace(/\n/g,'<br>')}</div>`).join(''));
+    s.querySelector('form').hidden=!canWrite;
+    if($('qs').children[i]!==s)$('qs').insertBefore(s,$('qs').children[i]||null);
   });
-  document.addEventListener("input", (ev) => {
-    const el = ev.target;
-    if (el.dataset.draft) ui.drafts[el.dataset.draft] = el.value;
-    if (el.dataset.note) ui.notes[el.dataset.note] = el.value;
-  });
-  document.addEventListener("change", (ev) => {
-    const el = ev.target;
-    if (el.dataset.pick) ui.picks[el.dataset.pick] = el.value;
-  });
+  if(focus&&document.activeElement?.id!==focus)$(focus)?.focus({preventScroll:true});
+  $('settled').hidden=!settled.length;
+  $('settled').querySelector('summary').textContent=`Settled and in the plan (${settled.length})`;
+  put($('settled').querySelector('div'),settled.map(t=>`<div class="done"><b>${t.num?`Q${esc(t.num)} `:''}${inline(t.title)}</b>${inline(t.resolution)}</div>`).join(''));
+};
 
-  function notice(msg) { const n = $("notice"); n.textContent = msg || ""; n.hidden = !msg; }
-
+const save=async(fn,ok)=>{
+  try{await fn();say(ok)}
+  catch(e){if(e?.code==='invalid_argument'){canWrite=false;say('You can read this board but not change it.')}else say("That didn't save. Try again.")}
+  document.querySelectorAll('.main').forEach(m=>{m._html=null});
   render();
-  (async () => {
-    if (!window.claude || !claude.use) { data.error = "Open this board on claude.ai to see and answer decisions."; data.loaded = false; render(); return; }
-    [db, user] = await Promise.all([claude.use("db"), claude.use("user")]);
-    if (!db) { data.error = "Sign in to claude.ai to see and answer decisions."; render(); return; }
-    if (user) {
-      me = await user.me();
-      const w = await user.can("data.write");
-      canWrite = w !== false && !!me.id;
-    } else canWrite = false;
+};
+const answer=(t,choice)=>db.collection('tickets').doc(t._id).update({status:'answered',decision:{choice,note:'',by:me.id,at:now()}});
 
-    const pending = new Set(["meta", "tickets", "replies"]);
-    const timer = setTimeout(() => { if (pending.size) notice("Can't reach the board's data yet. It may be out of date."); }, 10000);
-    const settle = (k, snap) => {
-      if (!snap.metadata.fromCache) pending.delete(k);
-      if (!pending.size) { clearTimeout(timer); notice(""); }
-    };
-    const fail = (e) => { clearTimeout(timer); if (e && e.code === "revoked") { canWrite = false; } notice("Live updates stopped. Reload the page to reconnect."); };
+$('qs').addEventListener('change',e=>{
+  if(e.target.type!=='radio')return;
+  const t=tickets.find(t=>t._id===e.target.name),choice=e.target.value;
+  save(()=>answer(t,choice),choice==='other'?'Saved. Add a note with your answer.':'Saved.').then(()=>{if(choice==='other')$(`note-${t._id}`)?.focus()});
+});
+document.addEventListener('click',e=>{
+  const z=e.target.closest('.zoom'),u=e.target.closest('[data-undo]');
+  if(z){const from=z.querySelector('img'),to=$('big').querySelector('img');to.src=from.src;to.alt=from.alt;$('big').showModal()}
+  if(u)save(()=>db.collection('tickets').doc(u.dataset.undo).update({status:'open',decision:null}),'Cleared.');
+});
+$('big').onclick=()=>$('big').close();
+$('recs').onclick=()=>{
+  const left=live().filter(t=>state(t)==='open'&&!t.decision&&t.options?.some(o=>o.key===t.recommend?.choice));
+  if(!left.length)return say('Every question already has an answer.');
+  save(async()=>{for(const t of left)await answer(t,t.recommend.choice)},`Ticked ${left.length}.`);
+};
+$('ask').onclick=()=>{$('add').hidden=false;$('add-title').focus()};
+$('add-cancel').onclick=()=>{$('add').hidden=true};
+$('add').onsubmit=e=>{
+  e.preventDefault();
+  const title=$('add-title').value.trim(),done=$('add-decided').checked,at=now();
+  if(!title)return $('add-title').focus();
+  save(async()=>{
+    await db.collection('tickets').add({kind:done?'decision':'question',status:done?'answered':'proposed',num:null,round:meta.round??null,title,body:$('add-body').value.trim(),images:[],options:[],recommend:null,proposed_by:me.id,created_at:at,decision:done?{choice:'other',note:'',by:me.id,at}:null,resolution:null,resolved_at:null});
+    $('add').reset();$('add').hidden=true;['add-title','add-body'].forEach(i=>delete drafts[i]);
+  },'Added.');
+};
+$('copy').onclick=async()=>{
+  const text=[meta.url?`/grill-board ${meta.url}\n`:'',...live().map(t=>[`${t.num?`Q${t.num}`:'New'} ${t.title}: ${answerOf(t)}`,...notesOf(t).filter(r=>r.author!=='claude').map(r=>`   Note: ${r.text}`)].join('\n'))].filter(Boolean).join('\n');
+  try{await navigator.clipboard.writeText(text);$('out').hidden=true;say('Copied. Paste it into Claude Code.')}
+  catch{$('out').hidden=false;$('out').value=text;$('out').select();say('Copy the text below.')}
+};
 
-    db.doc("board/meta").onSnapshot((s) => { data.meta = s.exists ? s.data() : null; settle("meta", s); render(); }, fail);
-    db.collection("tickets").onSnapshot((s) => {
-      data.tickets = s.docs.map((d) => ({ _id: d.id, ...d.data() }));
-      data.loaded = true; settle("tickets", s); render();
-    }, (e) => { data.loaded = true; fail(e); render(); });
-    db.collection("replies").onSnapshot((s) => {
-      data.replies = s.docs.map((d) => ({ _id: d.id, ...d.data() }));
-      settle("replies", s); render();
-    }, fail);
-    setInterval(() => { if (!document.activeElement || document.activeElement === document.body) renderHeader(); }, 60000);
-  })();
-})();
+let drafts={};
+document.addEventListener('input',e=>{if(e.target.matches('textarea:not([readonly]),#add-title'))drafts[e.target.id]=e.target.value});
+window.claude?.hot?.snapshot?.(()=>({drafts}));
+
+const start=async kept=>{
+  drafts={...kept?.drafts};
+  if(drafts['add-title']||drafts['add-body']){$('add').hidden=false;$('add-title').value=drafts['add-title']||'';$('add-body').value=drafts['add-body']||''}
+  const slow=setTimeout(()=>{if(!loaded)$('msg').textContent="The questions haven't loaded. Reload the page, or sign in to claude.ai first."},10000);
+  [db,user]=await Promise.all(['db','user'].map(n=>window.claude?.use?.(n)??null));
+  if(!db){clearTimeout(slow);$('msg').textContent='Sign in to claude.ai to see the questions.';return}
+  if(user){me=await user.me();canWrite=!!me.id&&await user.can('data.write')!==false}
+  const lost=()=>say('Live updates stopped. Reload the page.');
+  const rows=s=>s.docs.map(d=>({...d.data(),_id:d.id}));
+  db.doc('board/meta').onSnapshot(s=>{meta=s.exists?s.data():{};render()},lost);
+  db.collection('tickets').onSnapshot(s=>{tickets=rows(s);if(tickets.length||!s.metadata?.fromCache){loaded=true;clearTimeout(slow)}render()},lost);
+  db.collection('replies').onSnapshot(s=>{replies=rows(s);render()},lost);
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
 </script>
+</body>
+</html>

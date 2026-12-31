@@ -49,7 +49,7 @@
     {
       "name": "grill-board",
       "source": "./grill-board",
-      "description": "Grill a plan with your team on a shared claude.ai decision board, one round of tickets at a time."
+      "description": "Grill a plan with your team on a shared, picture-led claude.ai decision board, one round of tickets at a time."
     },
     {
       "name": "writing-prs",
